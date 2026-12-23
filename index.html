@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0c">
+<title>iPhone &amp; AirPods recording latency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..700&display=swap">
+<style>
+:root{
+ color-scheme:light dark;
+ --bg:#fafafa;
+ --surface:#ffffff;
+ --surface-alt:#f4f4f5;
+ --ink:#111113;
+ --ink-2:#3f3f46;
+ --muted:#63636e;
+ --border:#d4d4d8;
+ --border-subtle:#e4e4e7;
+ --border-dark:#18181b;
+ --active-bg:#f4f4f6;
+ --primary-row:#e8e8ee;
+ --grid:#e4e4e7;
+ --win-bg:#eaf5ef;
+ --win-ink:#165b33;
+ --good:#166534;
+ --bad:#b91c1c;
+ --btn-active-bg:#18181b;
+ --btn-active-ink:#ffffff;
+ --c0:#007761;
+ --c1:#7c4dff;
+ --c2:#c84b1f;
+ --c3:#1d5fd6;
+ --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2318181b' stroke-width='1.35' stroke-linecap='square'/%3E%3C/svg%3E");
+ --sans:"IBM Plex Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#0a0a0c;
+  --surface:#111114;
+  --surface-alt:#1a1a1f;
+  --ink:#f4f4f6;
+  --ink-2:#c4c4cc;
+  --muted:#8a8a96;
+  --border:#2c2c34;
+  --border-subtle:#1f1f25;
+  --border-dark:#52525e;
+  --active-bg:#19191f;
+  --primary-row:#23232c;
+  --grid:#1f1f26;
+  --win-bg:#0f291e;
+  --win-ink:#6ee7b7;
+  --good:#4ade80;
+  --bad:#f87171;
+  --btn-active-bg:#f4f4f6;
+  --btn-active-ink:#0a0a0c;
+  --c0:#2dd4bf;
+  --c1:#a78bfa;
+  --c2:#fb923c;
+  --c3:#60a5fa;
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f4f4f6' stroke-width='1.35' stroke-linecap='square'/%3E%3C/svg%3E");
+ }
+}
+*{box-sizing:border-box}
+html{
+ background:var(--bg);
+ -webkit-tap-highlight-color:transparent;
+ -webkit-text-size-adjust:100%;
+}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font:14px/1.55 var(--sans);
+ font-variant-numeric:tabular-nums;
+ -webkit-font-smoothing:antialiased;
+}
+main{
+ max-width:1360px;
+ margin:auto;
+ padding:32px max(4%,env(safe-area-inset-right)) 48px max(4%,env(safe-area-inset-left));
+}
+
+/* Header & top bar */
+header{
+ display:flex;
+ align-items:flex-end;
+ justify-content:space-between;
+ gap:16px;
+ flex-wrap:wrap;
+ padding-bottom:18px;
+ border-bottom:1px solid var(--border-dark);
+}
+.row,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{
+ font-size:clamp(22px,2.8vw,32px);
+ font-weight:650;
+ letter-spacing:-.035em;
+ line-height:1.15;
+ margin:6px 0 0;
+}
+h2{font-size:14px;font-weight:650;margin:0;letter-spacing:-.02em}
+h3{font-size:13px;font-weight:650;margin:0;letter-spacing:-.01em}
+small,.muted,footer{color:var(--muted);font-size:12.5px}
+.eyebrow{
+ font:600 11px/1 var(--sans);
+ letter-spacing:.1em;
+ text-transform:uppercase;
+ color:var(--muted);
+}
+
+body{font-size:16px}
+main{max-width:1040px;padding-top:46px}
+header{display:block}
+h1{font-size:clamp(28px,4vw,41px);margin:12px 0 16px}
+h2{font-size:23px;letter-spacing:-.03em;line-height:1.25}
+h3{font-size:17px;margin-top:22px}
+p{max-width:78ch;color:var(--ink-2);margin:10px 0 16px}
+header p{font-size:18px;line-height:1.5;margin:0 0 5px}
+.eyebrow{font-size:12px}
+section{padding:30px 0 12px;border-bottom:1px solid var(--border-dark)}
+figure,.box{margin:20px 0;background:var(--surface);border:1px solid var(--border-dark);border-radius:2px;padding:18px 22px}
+figure h3{margin:0}
+.key{justify-content:flex-start;gap:8px 20px;font-size:14px;color:var(--ink-2);margin:8px 0 20px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:6px}
+figcaption,footer,.muted{font-size:14px;color:var(--muted)}
+figcaption{margin-top:14px}
+a{color:var(--c3);text-underline-offset:3px}
+footer{padding-top:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{font-weight:400;padding:9px 8px;text-align:right;border-bottom:1px solid var(--border-subtle)}
+th{font-weight:600;background:var(--surface-alt)}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}
+.box{padding:0;overflow:auto}
+.line{display:grid;grid-template-columns:152px 1fr 65px;align-items:center;font-size:14px;gap:12px}
+.line>b:last-child{text-align:right;font-weight:600}
+.plot{position:relative;height:38px}
+.plot i{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.plot i.zero{background:var(--border-dark)}
+.plot span{position:absolute;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;background:currentColor;opacity:.47;border-radius:50%}
+.plot u{position:absolute;top:50%;height:4px;background:currentColor;transform:translateY(-50%)}
+.plot em{position:absolute;top:50%;transform:translate(-50%,-50%);background:currentColor;height:22px;width:3px}
+.axis .plot{height:24px}
+.axis small{position:absolute;transform:translateX(-50%);font-size:13px}
+.axis{color:var(--muted);font-size:13px}
+.break{margin-top:15px;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.bar{position:absolute;left:0;top:12px;height:14px;background:currentColor}
+@media(max-width:600px){main{padding:24px 14px}figure{padding:14px 10px}.line{grid-template-columns:86px 1fr 45px;gap:8px;font-size:13px}.axis small{font-size:11px}.key{gap:6px 12px;font-size:13px}th,td{font-size:13px;padding:8px 4px}header p{font-size:16px}h2{font-size:21px}.axis .plot small:nth-child(even){visibility:hidden}}
+@media print{figure,.box{break-inside:avoid}body{print-color-adjust:exact}}
+
+.line{grid-template-columns:205px 1fr 72px}
+.line>b:first-child{font-weight:500}
+.offset{display:grid;grid-template-columns:205px 1fr 84px;align-items:center;gap:12px;min-height:40px;font-size:15px}
+.offset strong{text-align:right}
+.ruler{position:relative;height:40px}
+.ruler i{position:absolute;height:100%;width:1px;background:var(--grid)}
+.ruler .zero{background:var(--ink)}
+.ruler b{position:absolute;height:16px;top:12px;background:currentColor}
+.ruler span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--muted)}
+.ticks,.ticks .ruler{min-height:26px;height:26px}
+.offset small{font-size:14px}
+figure h3{margin-bottom:12px}
+figcaption{max-width:78ch}
+@media(max-width:650px){.offset,.line{grid-template-columns:115px 1fr 63px;gap:6px;font-size:13px}.ruler span{font-size:11px}.ruler span:nth-child(even){display:none}.offset small{font-size:12px}.offset{margin:4px 0}.ticks{margin-bottom:0}.offset strong{white-space:nowrap}td,th{font-size:12px}th{line-height:1.3}.axis small:last-child{visibility:visible}}
+</style>
+<main>
+<header><div class="eyebrow">Pile &nbsp; / &nbsp; 22 Dec 2026</div>
+<h1>How much of a voice note gets cut off?</h1>
+<p>Say “remind me” the instant you hit Record and you might lose “remind.” On our iPhone Air, the built-in mic missed the first 175 ms. With AirPods Pro 3, we lost about 600 ms.</p></header>
+<section><h2>HQ mode cuts off more at the end</h2>
+<p>Switching the AirPods from standard to high quality (HQ)<sup><a href="#hq-note" aria-label="Footnote 1 about HQ mode">1</a></sup> cost us another 55 ms at the start and 242 ms at the end. If you stop recording as you finish speaking, that’s enough to put the last word at risk.</p>
+<figure><h3>First recorded sound relative to Start</h3><div class="offset ticks"><small>Milliseconds</small><div class="ruler"><span style="left:0%">Start</span><span style="left:25%">200</span><span style="left:50%">400</span><span style="left:75%">600</span><span style="left:100%">800</span></div></div><div class="offset"><div>iPhone mic</div><div class="ruler" aria-hidden="true"><i class="zero" style="left:0%"></i><i class="" style="left:25%"></i><i class="" style="left:50%"></i><i class="" style="left:75%"></i><i class="" style="left:100%"></i><b style="color:var(--c0);width:21.850625%;left:0"></b></div><strong>+175 ms</strong></div><div class="offset"><div>AirPods Pro 3 (standard)</div><div class="ruler" aria-hidden="true"><i class="zero" style="left:0%"></i><i class="" style="left:25%"></i><i class="" style="left:50%"></i><i class="" style="left:75%"></i><i class="" style="left:100%"></i><b style="color:var(--c1);width:73.015%;left:0"></b></div><strong>+584 ms</strong></div><div class="offset"><div>AirPods Pro 3 (HQ&nbsp;mode)</div><div class="ruler" aria-hidden="true"><i class="zero" style="left:0%"></i><i class="" style="left:25%"></i><i class="" style="left:50%"></i><i class="" style="left:75%"></i><i class="" style="left:100%"></i><b style="color:var(--c2);width:79.926875%;left:0"></b></div><strong>+639 ms</strong></div><h3 class="break">Last recorded sound relative to Stop</h3><div class="offset ticks"><small>Milliseconds</small><div class="ruler"><span style="left:0%">−800</span><span style="left:25%">−600</span><span style="left:50%">−400</span><span style="left:75%">−200</span><span style="left:100%">Stop</span></div></div><div class="offset"><div>iPhone mic</div><div class="ruler" aria-hidden="true"><i class="" style="left:0%"></i><i class="" style="left:25%"></i><i class="" style="left:50%"></i><i class="" style="left:75%"></i><i class="zero" style="left:100%"></i><b style="color:var(--c0);width:3.5549999999999997%;right:0"></b></div><strong>−28 ms</strong></div><div class="offset"><div>AirPods Pro 3 (standard)</div><div class="ruler" aria-hidden="true"><i class="" style="left:0%"></i><i class="" style="left:25%"></i><i class="" style="left:50%"></i><i class="" style="left:75%"></i><i class="zero" style="left:100%"></i><b style="color:var(--c1);width:14.7725%;right:0"></b></div><strong>−118 ms</strong></div><div class="offset"><div>AirPods Pro 3 (HQ&nbsp;mode)</div><div class="ruler" aria-hidden="true"><i class="" style="left:0%"></i><i class="" style="left:25%"></i><i class="" style="left:50%"></i><i class="" style="left:75%"></i><i class="zero" style="left:100%"></i><b style="color:var(--c2);width:45.01125%;right:0"></b></div><strong>−360 ms</strong></div><figcaption>Median of 10 recordings per mic and mode using AVAudioRecorder. Each bar shows how much sound the file missed. Start is when the app began setting up the mic. Stop is when it called <code>stop()</code>. We didn’t time the button taps.</figcaption></figure>
+<p>Take the HQ recording. The first sound we could match happened <strong>639 ms after Start</strong>. The last happened <strong>360 ms before Stop</strong>. That’s what +639 ms and −360 ms mean.</p>
+<p>The app took 945 ms to finish starting the HQ recorder. By then, the mic had already picked up about 300 ms of sound that made it into the file. At the other end, stopping immediately left some of the newest audio out.</p>
+<p id="hq-note" class="muted"><sup>1</sup> <a href="https://developer.apple.com/documentation/avfaudio/avaudiosession/categoryoptions-swift.struct/bluetoothhighqualityrecording">HQ mode</a> lets the AirPods mic send a wider range of sound frequencies over Bluetooth. On our AirPods Pro 3, the sample rate doubled from 24 to 48 kHz. The tradeoff was a longer delay getting that audio to the app.</p></section>
+<section><h2>Can we save the first word?</h2>
+<p>We tried six ways to start a voice note. Switching from AVAudioRecorder to AVAudioEngine barely helped. The one thing that worked consistently was having just recorded another clip.</p>
+<h3>First sound in the file, measured from Start · median ms</h3><div class="box"><table><thead><tr><th>Method</th><th>iPhone<br>mic</th><th>AirPods Pro 3<br>(standard)</th><th>AirPods Pro 3<br>(HQ&nbsp;mode)</th></tr></thead><tbody><tr><td>Recorder, cold</td><td><b style="color:var(--c0)">+175</b></td><td><b style="color:var(--c1)">+584</b></td><td><b style="color:var(--c2)">+639</b></td></tr><tr><td>Engine, cold</td><td><b style="color:var(--c0)">+177</b></td><td><b style="color:var(--c1)">+580</b></td><td><b style="color:var(--c2)">+596</b></td></tr><tr><td>Session active</td><td><b style="color:var(--c0)">+131</b></td><td><b style="color:var(--c1)">+517</b></td><td><b style="color:var(--c2)">+538</b></td></tr><tr><td>Recorder, prepared</td><td><b style="color:var(--c0)">+122</b></td><td><b style="color:var(--c1)">+554</b></td><td><b style="color:var(--c2)">+595</b></td></tr><tr><td>Engine, prepared</td><td><b style="color:var(--c0)">+126</b></td><td><b style="color:var(--c1)">+542</b></td><td><b style="color:var(--c2)">+592</b></td></tr><tr><td>Repeat recording</td><td><b style="color:var(--c0)">+4</b></td><td><b style="color:var(--c1)">−85</b></td><td><b style="color:var(--c2)">−336</b></td></tr></tbody></table></div><p class="muted">A minus sign means the file includes sound from before Start. We used 179 of 180 recordings. <a href="summary.csv" download>Download medians and quartiles</a></p>
+<p>For “Repeat recording” we recorded for 550 ms, stopped, left the audio session active and started a new file 900 ms later. In HQ mode, all ten new clips included sound from <strong>before we started the next note</strong>. That could be speech you never meant to save.</p>
+<p>That helps explain why back-to-back notes feel faster. We wouldn’t turn on the mic periodically just to speed up the first note.</p>
+<h3>Last sound in the file, measured from Stop · median ms</h3><div class="box"><table><thead><tr><th>Method</th><th>iPhone<br>mic</th><th>AirPods Pro 3<br>(standard)</th><th>AirPods Pro 3<br>(HQ&nbsp;mode)</th></tr></thead><tbody><tr><td>Recorder, cold</td><td><b style="color:var(--c0)">−28</b></td><td><b style="color:var(--c1)">−118</b></td><td><b style="color:var(--c2)">−360</b></td></tr><tr><td>Engine, cold</td><td><b style="color:var(--c0)">−105</b></td><td><b style="color:var(--c1)">−200</b></td><td><b style="color:var(--c2)">−433</b></td></tr><tr><td>Session active</td><td><b style="color:var(--c0)">−29</b></td><td><b style="color:var(--c1)">−122</b></td><td><b style="color:var(--c2)">−366</b></td></tr><tr><td>Recorder, prepared</td><td><b style="color:var(--c0)">−23</b></td><td><b style="color:var(--c1)">−119</b></td><td><b style="color:var(--c2)">−362</b></td></tr><tr><td>Engine, prepared</td><td><b style="color:var(--c0)">−42</b></td><td><b style="color:var(--c1)">−204</b></td><td><b style="color:var(--c2)">−439</b></td></tr><tr><td>Repeat recording</td><td><b style="color:var(--c0)">−22</b></td><td><b style="color:var(--c1)">−119</b></td><td><b style="color:var(--c2)">−361</b></td></tr></tbody></table></div><p>The farther below zero, the more audio we lost. AVAudioEngine cut off more at the end in our tests. We only tried one buffer size.</p>
+</section>
+<section><h2>Can we start on the iPhone mic and switch to AirPods?</h2>
+<p>We started on the built-in mic, waited about 650 ms after <code>record()</code> returned, then selected the AirPods without stopping the recorder. All 12 switches worked. All 12 left a hole in the recording.</p>
+<figure><h3>How many seconds disappeared when we switched mics?</h3><div class="key">Each dot is one switch. Numbers on the right are median durations in seconds.</div><div class="line axis"><div></div><div class="plot"><small style="left:0.0%">0</small><small style="left:20.0%">1</small><small style="left:40.0%">2</small><small style="left:60.0%">3</small><small style="left:80.0%">4</small><small style="left:100.0%">5</small></div><b>s</b></div><h3 class="break">We allowed Bluetooth from the start</h3><div class="line"><b>AirPods Pro 3 (standard)</b><div aria-hidden="true" class="plot" style="color:var(--c1)"><i style="left:0.0%"></i><i style="left:20.0%"></i><i style="left:40.0%"></i><i style="left:60.0%"></i><i style="left:80.0%"></i><i style="left:100.0%"></i><span style="left:17.64%;top:36%"></span><span style="left:19.58%;top:65%"></span><span style="left:23.72%;top:50%"></span><em style="left:19.58%"></em></div><b>0.98</b></div><div class="line"><b>AirPods Pro 3 (HQ&nbsp;mode)</b><div aria-hidden="true" class="plot" style="color:var(--c2)"><i style="left:0.0%"></i><i style="left:20.0%"></i><i style="left:40.0%"></i><i style="left:60.0%"></i><i style="left:80.0%"></i><i style="left:100.0%"></i><span style="left:87.02%;top:36%"></span><span style="left:88.96%;top:65%"></span><em style="left:87.99%"></em></div><b>4.40</b></div><h3 class="break">We allowed Bluetooth only when we switched</h3><div class="line"><b>AirPods Pro 3 (standard)</b><div aria-hidden="true" class="plot" style="color:var(--c1)"><i style="left:0.0%"></i><i style="left:20.0%"></i><i style="left:40.0%"></i><i style="left:60.0%"></i><i style="left:80.0%"></i><i style="left:100.0%"></i><span style="left:12.8%;top:36%"></span><em style="left:12.8%"></em></div><b>0.64</b></div><div class="line"><b>AirPods Pro 3 (HQ&nbsp;mode)</b><div aria-hidden="true" class="plot" style="color:var(--c2)"><i style="left:0.0%"></i><i style="left:20.0%"></i><i style="left:40.0%"></i><i style="left:60.0%"></i><i style="left:80.0%"></i><i style="left:100.0%"></i><span style="left:36.76%;top:36%"></span><span style="left:38.7%;top:65%"></span><em style="left:37.73%"></em></div><b>1.89</b></div></figure>
+<p>Waiting until the switch to enable Bluetooth got us the first sound in about 200 ms. But in one HQ recording, <strong>1.94 seconds vanished</strong> in the middle. The longest stretch of silence in the file was only 20 ms. The recording skipped ahead.</p>
+<p class="muted">We ran each combination three times. We left out four runs because the Mac’s playback timestamps varied by more than 8 ms. That leaves just one measurement for standard mode with Bluetooth enabled at the switch.</p></section>
+<section><h2>What should Pile do?</h2>
+<p>We’d stick with standard mode and AVAudioRecorder, and use the same mic for the whole note. Next we’d try starting when your finger touches the button and letting the mic run for 200 ms after you tap Stop. We haven’t tested those changes yet.</p>
+<p>Would HQ make transcripts more accurate in a noisy room? We didn’t test that.</p></section>
+<section><h2>What would it cost to keep the recordings?</h2>
+<p>The original question was whether to save voice notes for replay across transcription models. We encoded four 48 kHz mono recordings totaling 66.65 seconds and measured the resulting files, including container overhead.</p>
+<figure><h3>How much space does one minute of speech take?</h3><div class="key">Mono · 16 kHz unless marked · decimal MB</div><div class="line axis"><div></div><div class="plot"><small style="left:0.0%">0</small><small style="left:25.0%">0.3</small><small style="left:50.0%">0.6</small><small style="left:75.0%">0.9</small><small style="left:100.0%">1.2</small></div><b>MB</b></div><div class="line"><b>AAC 24 kbps</b><div aria-hidden="true" class="plot" style="color:var(--c3)"><i style="left:0.0%"></i><i style="left:25.0%"></i><i style="left:50.0%"></i><i style="left:75.0%"></i><i style="left:100.0%"></i><div class="bar" style="width:16.504%"></div></div><b>0.198</b></div><div class="line"><b>AAC 32 kbps</b><div aria-hidden="true" class="plot" style="color:var(--c3)"><i style="left:0.0%"></i><i style="left:25.0%"></i><i style="left:50.0%"></i><i style="left:75.0%"></i><i style="left:100.0%"></i><div class="bar" style="width:21.55%"></div></div><b>0.259</b></div><div class="line"><b>AAC 40 kbps</b><div aria-hidden="true" class="plot" style="color:var(--c3)"><i style="left:0.0%"></i><i style="left:25.0%"></i><i style="left:50.0%"></i><i style="left:75.0%"></i><i style="left:100.0%"></i><div class="bar" style="width:26.67%"></div></div><b>0.320</b></div><div class="line"><b>AAC 48 kbps</b><div aria-hidden="true" class="plot" style="color:var(--c3)"><i style="left:0.0%"></i><i style="left:25.0%"></i><i style="left:50.0%"></i><i style="left:75.0%"></i><i style="left:100.0%"></i><div class="bar" style="width:31.882%"></div></div><b>0.383</b></div><div class="line"><b>AAC 128 kbps · 44.1 kHz</b><div aria-hidden="true" class="plot" style="color:var(--c3)"><i style="left:0.0%"></i><i style="left:25.0%"></i><i style="left:50.0%"></i><i style="left:75.0%"></i><i style="left:100.0%"></i><div class="bar" style="width:82.903%"></div></div><b>0.995</b></div><div class="line"><b>FLAC 16-bit</b><div aria-hidden="true" class="plot" style="color:var(--c0)"><i style="left:0.0%"></i><i style="left:25.0%"></i><i style="left:50.0%"></i><i style="left:75.0%"></i><i style="left:100.0%"></i><div class="bar" style="width:91.965%"></div></div><b>1.104</b></div></figure>
+<p>At 15 minutes a day, 16 kHz FLAC would take about 6.0 GB per year versus 2.1 GB for 48 kbps AAC. FLAC decoded bit-for-bit to the resampled PCM. Its size ranged from 0.87 MB/min in quiet to 1.43 MB/min with background noise.</p>
+<p class="muted">On this phone, the 16 kHz mono AAC-LC encoder offered 12, 16, 20, 24, 28, 32, 40 and 48 kbps. The 128 kbps comparison uses 44.1 kHz. The original four takes didn’t log the microphone route.</p>
+</section>
+<section><h2>How we measured it</h2>
+<p>We used one iPhone Air running iOS 27.3, one pair of AirPods Pro 3 and the speakers on a MacBook Pro. We didn’t record the AirPods firmware, room acoustics or exact mic placement.</p>
+<h3>Finding the first and last sounds</h3>
+<p>The Mac played a pattern of chirps while the phone recorded. We synced their clocks over USB and matched the chirps in each file to the original pattern. That let us tell which sounds made it into the recording, even when the file started with silence.</p>
+<p>For the mic switches, we measured the time between the last chirps we could match on the phone mic and the first we could match on the AirPods. The size of the WAV alone couldn’t tell us that.</p>
+<h3>What we did before Start</h3>
+<p>For a cold start, the AirPods were already connected but the app still had to activate the audio session. For “Session active,” we turned it on and picked the mic two seconds early. For the prepared runs, we also called <code>prepareToRecord()</code> or <code>prepare()</code> before that two-second wait. The tables show the time from Start, excluding that advance work.</p>
+<p>We varied the order over ten passes. Each time we recorded for about 1.2 seconds after the start call returned, stopped, deactivated the session and waited 400 ms. We used <code>playAndRecord</code> in default mode with mono PCM. The engine tap used a buffer size of 512 frames.</p>
+<h3>How we checked the matches</h3>
+<p>We filtered the sound to 500–3,800 Hz and compared 80 ms chunks using normalized cross-correlation. We required six or more matches above 0.2 within 12 ms of the median offset, covering both ends. In the switch test we used 60 ms chunks every 20 ms.</p>
+<p>We dropped recording 172 and switches 6–9 because playback timing varied too much. Seven standard AirPods recordings had a weaker match in the first 40 ms but passed the longer check. Timing the first trace of sound doesn’t tell us whether a listener could understand the first syllable.</p>
+<h3>Earlier experiments</h3>
+<p>The AirPods recorded at 24 kHz in standard mode and 48 kHz in HQ. iOS reported 10 ms and 370 ms of input delay. Our HQ voice sample was 14.1 LU quieter, but we read the prompt twice, so we can’t say how much of the difference came from the mic setting.</p>
+<p>We also tried recording in both orders, HQ first and standard first. Both times we lost about 600 ms at the beginning and 374–387 ms at the end in HQ. Those four recordings are separate from the 180 above.</p>
+<h3>Download the data</h3><p>The CSVs list missing time at the end as a positive duration. On this page we use a minus sign to show when the last sound occurred relative to Stop.</p>
+<p><a download href="timing.csv">Timing pilot</a> · <a download href="latency.csv">Capture trials</a> · <a download href="edges.csv">Boundary checks</a> · <a download href="handoff.csv">Switch trials</a> · <a download href="storage.csv">Encoded bytes</a></p>
+</section>
+<footer>Recorded 21–22 December 2026 · Measurements only · No audio included</footer>
+</main>
+</html>

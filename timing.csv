@@ -1,0 +1,5 @@
+order,mode,session_start_to_record_return_ms,record_call_ms,estimated_first_sound_after_session_start_ms,estimated_first_sound_relative_to_record_return_ms,estimated_missing_tail_ms
+HQ first,HQ on,945,855,613,-331,387
+HQ first,HQ off,643,562,583,-60,118
+HQ second,HQ off,710,629,610,-100,134
+HQ second,HQ on,924,842,597,-328,374
